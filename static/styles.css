@@ -245,6 +245,7 @@ textarea.invalid { border-color: var(--danger); box-shadow: 0 0 0 3px var(--dang
 }
 
 .task-title { font-weight: 500; }
+.task-title::first-letter { text-transform: uppercase; }
 
 .task-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 
