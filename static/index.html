@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Итоги встречи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo" aria-hidden="true">✦</div>
+    <div>
+      <h1>Итоги встречи</h1>
+      <p class="subtitle">Вставьте расшифровку разговора — получите короткое резюме и список задач.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <div class="panel-head">
+        <h2 id="input-title">Текст встречи</h2>
+        <button type="button" class="link-button" id="sample-button">Вставить пример</button>
+      </div>
+
+      <textarea id="meeting-text" placeholder="Например: «Договорились выпустить первую версию в пятницу. Аня подготовит макет, Борис проверит форму.»" aria-describedby="input-hint input-error"></textarea>
+
+      <p class="field-error" id="input-error" role="alert" hidden></p>
+
+      <div class="panel-foot">
+        <span class="hint" id="input-hint"><span id="char-count">0</span> символов<span class="shortcut"> · Ctrl+Enter — отправить</span></span>
+        <button type="button" class="primary-button" id="submit-button">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="button-label">Получить итоги</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel result-panel" aria-live="polite" aria-labelledby="result-title">
+      <div class="panel-head">
+        <h2 id="result-title">Результат</h2>
+        <button type="button" class="link-button" id="copy-button" hidden>Скопировать</button>
+      </div>
+
+      <div class="state state-empty" id="state-empty">
+        <div class="state-icon" aria-hidden="true">📝</div>
+        <p>Здесь появятся резюме и задачи.</p>
+      </div>
+
+      <div class="state" id="state-loading" hidden>
+        <p class="loading-text">Разбираю встречу…</p>
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton skeleton-short"></div>
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton"></div>
+      </div>
+
+      <div class="state state-error" id="state-error" hidden>
+        <div class="state-icon" aria-hidden="true">⚠️</div>
+        <p id="error-message">Что-то пошло не так.</p>
+        <p class="hint">Текст встречи сохранён — можно просто повторить.</p>
+        <button type="button" class="secondary-button" id="retry-button">Повторить</button>
+      </div>
+
+      <div id="state-result" hidden>
+        <article class="block">
+          <h3>Резюме встречи</h3>
+          <p id="summary-text"></p>
+        </article>
+        <article class="block">
+          <h3>Задачи <span class="count" id="task-count"></span></h3>
+          <ul class="tasks" id="task-list"></ul>
+          <p class="no-tasks" id="no-tasks" hidden>На встрече задачи не обсуждались.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
